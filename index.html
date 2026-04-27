@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>とうふ｜プロフィール</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #f0f4ff;
+      --surface:  #ffffff;
+      --surface2: #eef1fb;
+      --border:   #d4daf5;
+      --accent:   #4f6ef7;
+      --accent2:  #8b5cf6;
+      --text:     #1e2340;
+      --muted:    #6b7280;
+      --tag-bg:   #e8ecfb;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+      line-height: 1.8;
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* ===== Fade-in animation ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== Layout ===== */
+    .wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* ===== Card ===== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      text-align: center;
+      padding: 2.5rem 2rem;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 0 auto 1.2rem;
+      box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px var(--border);
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-name {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-title {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.4rem;
+    }
+
+    /* ===== SNS button ===== */
+    .sns-links {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-sns {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .btn-sns:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ===== Section title ===== */
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ===== Bio ===== */
+    .bio-text {
+      color: var(--text);
+      font-size: 0.95rem;
+      white-space: pre-line;
+    }
+
+    /* ===== Values list ===== */
+    .values-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .values-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+    }
+    .values-list li .icon {
+      flex-shrink: 0;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    /* ===== Tags ===== */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .tag {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--accent2);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    /* ===== Achievement cards ===== */
+    .achievements {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+    }
+    .ach-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .ach-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+    }
+    .ach-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ===== Articles ===== */
+    .article-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .article-list li a {
+      display: block;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .article-list li a:hover {
+      border-color: var(--accent);
+      background: #1e2540;
+      transform: translateX(4px);
+    }
+    .article-list li a::before {
+      content: '📄 ';
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 480px) {
+      .card { padding: 1.4rem 1.2rem; }
+      .hero-name { font-size: 1.6rem; }
+      .achievements { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- Hero -->
+  <div class="card hero fade-in">
+    <div class="avatar">
+      <img src="https://unavatar.io/x/tofu102writer" alt="とうふ" onerror="this.parentElement.innerHTML='🧊'" />
+    </div>
+    <h1 class="hero-name">とうふ⬜️</h1>
+    <p class="hero-title">会社員 × 副業約8年｜修理屋・カメラマン・ブログ・Webライター</p>
+    <div class="sns-links">
+      <a class="btn-sns" href="https://x.com/tofu102writer" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        X (Twitter)
+      </a>
+    </div>
+  </div>
+
+  <!-- 実績サマリ -->
+  <div class="card fade-in">
+    <p class="section-title">実績</p>
+    <div class="achievements">
+      <div class="ach-card">
+        <span class="ach-num">8年</span>
+        <div class="ach-label">副業継続年数</div>
+      </div>
+      <div class="ach-card">
+        <span class="ach-num">5年+</span>
+        <div class="ach-label">カメラマン活動</div>
+      </div>
+      <div class="ach-card">
+        <span class="ach-num">7回</span>
+        <div class="ach-label">CF全件達成</div>
+      </div>
+      <div class="ach-card">
+        <span class="ach-num">7桁+</span>
+        <div class="ach-label">副業累計収益</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 大切にしていること -->
+  <div class="card fade-in">
+    <p class="section-title">大切にしていること</p>
+    <ul class="values-list">
+      <li><span class="icon">👐</span><span>ご縁を大切に</span></li>
+      <li><span class="icon">📷</span><span>伝わる写真と文章</span></li>
+      <li><span class="icon">✍️</span><span>コツコツ積み上げ型</span></li>
+      <li><span class="icon">🌱</span><span>比べるのは他人じゃなく過去の自分</span></li>
+      <li><span class="icon">🔥</span><span>会社員×副業を本気で継続中</span></li>
+    </ul>
+  </div>
+
+  <!-- 自己紹介 -->
+  <div class="card fade-in">
+    <p class="section-title">自己紹介</p>
+    <p class="bio-text">会社員×副業約8年、コツコツ積み上げてきた「とうふ⬜️」です。
+修理屋約8年＆カメラマン5年以上継続中。現在はブログとWebライターにも挑戦中です✍️
+
+週5で会社員をしながら、副業（青色申告）にも取り組んでいます。
+最初から行動力があったわけではなく、分からないことも多い中で少しずつ試してきました。
+その中で、大きな一歩よりも「小さな行動を続けること」が次の機会につながると実感しています。
+今は修理屋・カメラ・ブログ・Webライターなど、自分にできることをコツコツ積み上げています🧱
+
+クラウドファンディングはこれまでに7回実施し、すべて目標金額を達成しました。
+（世界大会・お祭り開催・新しい文化を広める活動・等身大フィギュアの広報など）
+
+副業では、さまざまなことを試しながら、思うようにいかなかった失敗や遠回りも経験💦
+だからこそ、失敗も含めたリアルな経験をお伝えできると思っています💭
+副業で得た収益は累計7桁以上で、学びや道具に再投資しながら積み上げてきました👐
+
+同じように会社員をしながら副業に挑戦している方や、これから一歩踏み出したい方と気軽に交流できたら嬉しいです✨</p>
+  </div>
+
+  <!-- 活動タグ -->
+  <div class="card fade-in">
+    <p class="section-title">活動・スキル</p>
+    <div class="tags">
+      <span class="tag">🔧 修理屋</span>
+      <span class="tag">📷 カメラマン</span>
+      <span class="tag">✍️ Webライター</span>
+      <span class="tag">📝 ブログ</span>
+      <span class="tag">🎯 クラウドファンディング</span>
+      <span class="tag">📊 青色申告</span>
+      <span class="tag">🏢 会社員</span>
+      <span class="tag">🔰 リベシティ</span>
+    </div>
+  </div>
+
+  <!-- リベシティ -->
+  <div class="card fade-in">
+    <p class="section-title">リベシティ活動</p>
+    <p class="bio-text" style="margin-bottom:1rem;">2025.11.28 リベシティ入会🔰
+リベシティでも、できることを一つずつ試しながら行動中です📢
+ノウハウ図書館では、その過程や気づきも発信中。</p>
+    <p class="section-title" style="margin-top:1rem;">📚 ノウハウ図書館｜おすすめ記事</p>
+    <ul class="article-list">
+      <li>
+        <a href="https://library.libecity.com/articles/01KD6TDBP8SWSG3D9HS875GWY7" target="_blank" rel="noopener">
+          【知らないと損】リベポイントには有効期限あり｜失効させない活用法3選
+        </a>
+      </li>
+      <li>
+        <a href="https://library.libecity.com/articles/01KFMEZXF1TFQTKYTTN55KGWH7" target="_blank" rel="noopener">
+          【入会2ヶ月以内】リベシティ「とうふ」の活動！よく聞かれる行動力への誤解
+        </a>
+      </li>
+      <li>
+        <a href="https://library.libecity.com/articles/01KP15JWB2N8WJM6HZYVNFYYFD" target="_blank" rel="noopener">
+          【実体験】会社員×副業約8年｜とうふが経験した副業まとめ｜1つに絞らなくてもいい
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <footer class="fade-in">
+    <p>© 2025 とうふ⬜️ All rights reserved.</p>
+  </footer>
+
+</div>
+
+<script>
+  // Intersection Observer でスクロール連動フェードイン
+  const targets = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // 少しずつ遅延させてカスケード表示
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  targets.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
